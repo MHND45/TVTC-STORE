@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>متجر TVTC | مستلزمات الحاسب والقيمنق</title>
+  <style>
+    * { box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; }
+    body { margin: 0; background: #0b1120; color: #f8fafc; }
+    header {
+      background: #111827; color: #fff; padding: 16px 24px;
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 2px solid #2563eb; position: sticky; top: 0; z-index: 10;
+    }
+    .logo { font-size: 22px; font-weight: bold; letter-spacing: 1px; }
+    .logo span { color: #38bdf8; }
+    .cart-btn {
+      background: #2563eb; color: #fff; border: none; padding: 10px 18px;
+      border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 14px;
+    }
+    .cart-btn:hover { background: #1d4ed8; }
+    .hero {
+      text-align: center; padding: 28px 16px 10px;
+      background: linear-gradient(180deg, #1e293b 0%, #0b1120 100%);
+    }
+    .hero h1 { margin: 0 0 8px; font-size: 26px; color: #38bdf8; }
+    .hero p { margin: 0; color: #94a3b8; font-size: 14px; }
+    .filters {
+      max-width: 1200px; margin: 20px auto 0; padding: 0 16px;
+      display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;
+    }
+    .filter-btn {
+      background: #1e293b; color: #e2e8f0; border: 1px solid #334155;
+      padding: 8px 15px; border-radius: 20px; cursor: pointer; font-size: 13px;
+      transition: 0.2s;
+    }
+    .filter-btn:hover { border-color: #38bdf8; }
+    .filter-btn.active {
+      background: #2563eb; color: #fff; border-color: #2563eb; font-weight: bold;
+    }
+    .grid {
+      max-width: 1200px; margin: 24px auto 40px; padding: 0 16px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px;
+    }
+    .card {
+      background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 16px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .card:hover { transform: translateY(-4px); border-color: #38bdf8; }
+    .card img {
+      width: 100%; height: 160px; object-fit: cover; border-radius: 8px;
+      background: #0f172a;
+    }
+    .category {
+      display: inline-block; font-size: 11px; color: #38bdf8;
+      background: rgba(56, 189, 248, 0.12); padding: 3px 8px;
+      border-radius: 6px; margin-top: 10px; width: fit-content;
+    }
+    .title { margin: 8px 0 4px; font-size: 16px; color: #fff; }
+    .desc { font-size: 12px; color: #94a3b8; margin: 0 0 12px; line-height: 1.5; }
+    .price { font-weight: bold; color: #4ade80; margin-bottom: 12px; font-size: 16px; }
+    .add-btn {
+      width: 100%; background: #2563eb; color: #fff; border: none;
+      padding: 10px; border-radius: 8px; cursor: pointer; font-weight: bold;
+    }
+    .add-btn:hover { background: #1d4ed8; }
+    .modal {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75);
+      justify-content: center; align-items: center; z-index: 20;
+    }
+    .modal-box {
+      background: #1e293b; color: #fff; width: 92%; max-width: 460px;
+      border-radius: 12px; padding: 20px; border: 1px solid #334155;
+    }
+    .cart-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 8px 0; border-bottom: 1px solid #334155; font-size: 13px;
+    }
+    .remove-btn {
+      background: #ef4444; color: #fff; border: none; border-radius: 4px;
+      padding: 3px 7px; cursor: pointer; margin-right: 6px;
+    }
+    .checkout-btn {
+      width: 100%; background: #16a34a; color: #fff; border: none;
+      padding: 12px; border-radius: 8px; margin-top: 14px; cursor: pointer; font-weight: bold;
+    }
+    .close-btn {
+      margin-top: 8px; width: 100%; padding: 9px; background: #334155;
+      color: #fff; border: none; border-radius: 8px; cursor: pointer;
+    }
+    footer {
+      text-align: center; padding: 20px; background: #111827;
+      border-top: 1px solid #1e293b; color: #94a3b8; font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">متجر <span>TVTC</span></div>
+    <button class="cart-btn" onclick="toggleCart()">السلة (<span id="cart-count">0</span>)</button>
+  </header>
+
+  <section class="hero">
+    <h1>متجر TVTC لمستلزمات الحاسب والقيمنق</h1>
+    <p>تشكيلة متكاملة من الشاشات، الفأرات، الكيبوردات، وحدات التخزين، والطابعات</p>
+  </section>
+
+  <div class="filters">
+    <button class="filter-btn active" onclick="filterProducts('الكل', this)">الكل</button>
+    <button class="filter-btn" onclick="filterProducts('فأرات قيمنق', this)">فأرات قيمنق</button>
+    <button class="filter-btn" onclick="filterProducts('شاشات قيمنق', this)">شاشات قيمنق</button>
+    <button class="filter-btn" onclick="filterProducts('كيبوردات قيمنق', this)">كيبوردات قيمنق</button>
+    <button class="filter-btn" onclick="filterProducts('ذاكرة تخزين', this)">ذاكرة تخزين</button>
+    <button class="filter-btn" onclick="filterProducts('طابعات', this)">طابعات</button>
+    <button class="filter-btn" onclick="filterProducts('ماوس باد', this)">ماوس باد</button>
+    <button class="filter-btn" onclick="filterProducts('سماعات ومايكات', this)">سماعات ومايكات</button>
+  </div>
+
+  <div class="grid" id="products-grid"></div>
+
+  <footer>
+    مشروع طلابي تعليمي — متجر TVTC الإلكتروني التجريبي (بيانات وأسعار افتراضية للعرض)
+  </footer>
+
+  <div class="modal" id="cart-modal">
+    <div class="modal-box">
+      <h3>سلة المشتريات — TVTC</h3>
+      <div id="cart-items"></div>
+      <p><strong>الإجمالي: <span id="cart-total">0</span> ريال</strong></p>
+      <button class="checkout-btn" onclick="fakeCheckout()">إتمام طلب تجريبي</button>
+      <button class="close-btn" onclick="toggleCart()">إغلاق</button>
+    </div>
+  </div>
+
+  <script>
+    const products = [
+      // فأرات قيمنق
+      { id: 1, name: "فأرة قيمنق لاسلكية Pro X Superlight", category: "فأرات قيمنق", desc: "وزن خفيف 60 جرام، حساس 25,600 DPI", price: 420, img: "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=600" },
+      { id: 2, name: "فأرة قيمنق RGB سلكية خفيفة", category: "فأرات قيمنق", desc: "إضاءة RGB قابلة للتخصيص، 7 أزرار برمجية", price: 185, img: "https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?w=600" },
+      { id: 3, name: "فأرة قيمنق احترافية MMO", category: "فأرات قيمنق", desc: "12 زر جانبي للألعاب التنافسية، 18,000 DPI", price: 290, img: "https://images.unsplash.com/photo-1586349906319-48d20e9d17e5?w=600" },
+
+      // 4 أنواع شاشات قيمنق
+      { id: 4, name: "شاشة قيمنق 27 بوصة IPS 165Hz", category: "شاشات قيمنق", desc: "دقة 2K QHD، سرعة استجابة 1ms", price: 1290, img: "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=600" },
+      { id: 5, name: "شاشة قيمنق منحنية 32 بوصة 180Hz", category: "شاشات قيمنق", desc: "انحناء 1500R لتجربة لعب غامرة، دعم FreeSync", price: 1550, img: "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600" },
+      { id: 6, name: "شاشة قيمنق تنافسية 24.5 بوصة 240Hz", category: "شاشات قيمنق", desc: "مخصصة لألعاب الشوتر، استجابة 0.5ms", price: 1420, img: "https://images.unsplash.com/photo-1593640408182-31c70c8268f5?w=600" },
+      { id: 7, name: "شاشة قيمنق الترا وايد 34 بوصة 4K", category: "شاشات قيمنق", desc: "عرض عريض 21:9، ألوان HDR10", price: 2350, img: "https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=600" },
+
+      // كيبوردات قيمنق
+      { id: 8, name: "كيبورد قيمنق ميكانيكي 60% RGB", category: "كيبوردات قيمنق", desc: "سويتشات حمراء سريعة، حجم مدمج", price: 340, img: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=600" },
+      { id: 9, name: "كيبورد قيمنق ميكانيكي كامل مع مسند", category: "كيبوردات قيمنق", desc: "سويتشات زرقاء، إضاءة خلفية متعددة الأنماط", price: 460, img: "https://images.unsplash.com/photo-1511467687858-23d96c32e4ae?w=600" },
+
+      // ذاكرة تخزين أنواع وأشكال
+      { id: 10, name: "ذاكرة تخزين M.2 NVMe SSD 1TB", category: "ذاكرة تخزين", desc: "سرعة قراءة تصل إلى 7000MB/s، جيل رابع", price: 390, img: "https://images.unsplash.com/photo-1591488320449-011701bb6704?w=600" },
+      { id: 11, name: "هاردسك خارجي SSD محمول 2TB", category: "ذاكرة تخزين", desc: "منفذ Type-C سريع ومقاوم للصدمات", price: 540, img: "https://images.unsplash.com/photo-1531492746076-161ca9bcad58?w=600" },
+      { id: 12, name: "فلاش ميموري USB 3.2 سعة 256GB", category: "ذاكرة تخزين", desc: "هيكل معدني صغير لنقل الملفات بسرعة عالية", price: 95, img: "https://images.unsplash.com/photo-1544652478-6653e09f18a2?w=600" },
+      { id: 13, name: "ذاكرة تخزين SATA SSD 512GB", category: "ذاكرة تخزين", desc: "مقاس 2.5 بوصة لترقية الأجهزة المكتبية", price: 180, img: "https://images.unsplash.com/photo-1562976540-1502c2145186?w=600" },
+
+      // طابعات
+      { id: 14, name: "طابعة ليزر مكتبية سريعة Wi-Fi", category: "طابعات", desc: "طباعة أبيض وأسود عالية الدقة، تدعم الطباعة من الجوال", price: 680, img: "https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?w=600" },
+      { id: 15, name: "طابعة ألوان متعددة المهام (طباعة ونسخ ومسح)", category: "طابعات", desc: "خزان حبر اقتصادي للمشاريع والتقارير", price: 820, img: "https://images.unsplash.com/photo-1589330694653-ded6df03f754?w=600" },
+
+      // ماوس باد
+      { id: 16, name: "ماوس باد قيمنق كبير XXL بإضاءة RGB", category: "ماوس باد", desc: "مقاس 80×30 سم يغطي الكيبورد والماوس، قاعدة مانعة للانزلاق", price: 110, img: "https://images.unsplash.com/photo-1616588589676-62b3bd4ff6d2?w=600" },
+      { id: 17, name: "ماوس باد قيمنق احترافي قماشي", category: "ماوس باد", desc: "سطح ناعم لتحكم دقيق وسريع في الألعاب", price: 65, img: "https://images.unsplash.com/photo-1629429408209-1f912961dbd8?w=600" },
+
+      // سماعات ومايكات
+      { id: 18, name: "سماعة رأس قيمنق محيطية 7.1", category: "سماعات ومايكات", desc: "صوت محيطي، وسائد أذن مريحة وعزل ضوضاء", price: 320, img: "https://images.unsplash.com/photo-1599669454699-248893623440?w=600" },
+      { id: 19, name: "مايك احترافي USB للبث والألعاب", category: "سماعات ومايكات", desc: "جودة تسجيل نقية مع حامل مكتبي وزر كتم سريع", price: 295, img: "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?w=600" }
+    ];
+
+    let cart = [];
+
+    function renderProducts(list) {
+      const grid = document.getElementById("products-grid");
+      grid.innerHTML = list.map(p => `
+        <div class="card">
+          <div>
+            <img src="${p.img}" alt="${p.name}" />
+            <div class="category">${p.category}</div>
+            <h3 class="title">${p.name}</h3>
+            <p class="desc">${p.desc}</p>
+          </div>
+          <div>
+            <div class="price">${p.price} ريال</div>
+            <button class="add-btn" onclick="addToCart(${p.id})">أضف إلى السلة</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function filterProducts(cat, btn) {
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      if (cat === "الكل") renderProducts(products);
+      else renderProducts(products.filter(p => p.category === cat));
+    }
+
+    function addToCart(id) {
+      const item = products.find(p => p.id === id);
+      cart.push(item);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      document.getElementById("cart-count").innerText = cart.length;
+      const itemsDiv = document.getElementById("cart-items");
+      if (cart.length === 0) {
+        itemsDiv.innerHTML = "<p>السلة فارغة حالياً.</p>";
+      } else {
+        itemsDiv.innerHTML = cart.map((item, idx) => `
+          <div class="cart-item">
+            <span>${item.name}</span>
+            <span>${item.price} ريال <button class="remove-btn" onclick="removeItem(${idx})">حذف</button></span>
+          </div>
+        `).join("");
+      }
+      const total = cart.reduce((sum, item) => sum + item.price, 0);
+      document.getElementById("cart-total").innerText = total;
+    }
+
+    function removeItem(idx) {
+      cart.splice(idx, 1);
+      updateCartUI();
+    }
+
+    function toggleCart() {
+      const modal = document.getElementById("cart-modal");
+      modal.style.display = modal.style.display === "flex" ? "none" : "flex";
+      updateCartUI();
+    }
+
+    function fakeCheckout() {
+      if (cart.length === 0) return alert("أضف منتجاً إلى السلة أولاً!");
+      alert("تم إرسال الطلب التجريبي بنجاح في متجر TVTC!");
+      cart = [];
+      updateCartUI();
+      toggleCart();
+    }
+
+    renderProducts(products);
+  </script>
+</body>
+</html>
