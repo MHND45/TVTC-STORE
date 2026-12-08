@@ -5,11 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>متجر TVTC | مستلزمات الحاسب والقيمنق</title>
   <style>
-    :root {
-      --silver-dark: #1e293b;
-      --silver-muted: #475569;
-    }
-
     * {
       box-sizing: border-box;
       font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
@@ -18,7 +13,7 @@
     body {
       margin: 0;
       background: linear-gradient(135deg, #d7dce4 0%, #eef1f5 50%, #cfd6e0 100%);
-      color: var(--silver-dark);
+      color: #1e293b;
       min-height: 100vh;
     }
 
@@ -36,7 +31,7 @@
     }
 
     .logo {
-      font-size: 26px;
+      font-size: 24px;
       font-weight: 900;
       letter-spacing: 2px;
       color: #1e2530;
@@ -50,8 +45,7 @@
       color: #f8fafc;
       padding: 4px 12px;
       border-radius: 8px;
-      font-size: 20px;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.3);
+      font-size: 19px;
     }
 
     .cart-btn {
@@ -63,19 +57,15 @@
       cursor: pointer;
       font-weight: bold;
       font-size: 14px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
-      transition: 0.2s;
     }
 
     .cart-btn:hover {
       background: #0f172a;
-      transform: translateY(-1px);
     }
 
     .hero {
       text-align: center;
-      padding: 36px 20px 20px;
-      background: linear-gradient(180deg, rgba(255,255,255,0.65) 0%, rgba(226,230,236,0) 100%);
+      padding: 34px 20px 18px;
     }
 
     .hero h1 {
@@ -110,7 +100,6 @@
       color: #1e293b;
       font-size: 14px;
       outline: none;
-      box-shadow: inset 0 1px 3px rgba(0,0,0,0.08);
     }
 
     .filters {
@@ -129,11 +118,6 @@
       cursor: pointer;
       font-size: 13px;
       font-weight: 600;
-      transition: 0.2s;
-    }
-
-    .filter-btn:hover {
-      border-color: #475569;
     }
 
     .filter-btn.active {
@@ -160,13 +144,221 @@
       flex-direction: column;
       justify-content: space-between;
       box-shadow: 0 4px 14px rgba(30, 41, 59, 0.08);
-      transition: transform 0.2s, box-shadow 0.2s;
     }
 
-    .card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 8px 20px rgba(30, 41, 59, 0.16);
-      border-color: #64748b;
+    .img-wrap {
+      width: 100%;
+      height: 185px;
+      background: #ffffff;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #d5dce6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
     }
 
-    .img
+    .img-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .badge-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      gap: 6px;
+    }
+
+    .category {
+      font-size: 11px;
+      font-weight: bold;
+      color: #334155;
+      background: #dce2ec;
+      padding: 4px 9px;
+      border-radius: 6px;
+      border: 1px solid #bcc5d3;
+    }
+
+    .spec-tag {
+      font-size: 11px;
+      color: #475569;
+      font-weight: 600;
+    }
+
+    .title {
+      margin: 10px 0 6px;
+      font-size: 16px;
+      color: #111827;
+      line-height: 1.4;
+    }
+
+    .desc {
+      font-size: 12.5px;
+      color: #4b5563;
+      margin: 0 0 14px;
+      line-height: 1.55;
+    }
+
+    .price-box {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 12px;
+      padding-top: 8px;
+      border-top: 1px solid #dde3ec;
+    }
+
+    .price {
+      font-weight: 800;
+      color: #1e293b;
+      font-size: 19px;
+    }
+
+    .currency {
+      font-size: 12px;
+      color: #475569;
+      font-weight: bold;
+    }
+
+    .add-btn {
+      width: 100%;
+      background: linear-gradient(145deg, #475569, #1f2937);
+      color: #ffffff;
+      border: none;
+      padding: 11px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 13.5px;
+    }
+
+    .add-btn:hover {
+      background: #0f172a;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      justify-content: center;
+      align-items: center;
+      z-index: 30;
+    }
+
+    .modal-box {
+      background: #f8fafc;
+      color: #1e293b;
+      width: 92%;
+      max-width: 470px;
+      border-radius: 14px;
+      padding: 22px;
+      border: 2px solid #94a3b8;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 0;
+      border-bottom: 1px solid #cbd5e1;
+      font-size: 13px;
+    }
+
+    .remove-btn {
+      background: #dc2626;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      padding: 3px 8px;
+      cursor: pointer;
+      margin-right: 6px;
+    }
+
+    .checkout-btn {
+      width: 100%;
+      background: #1e293b;
+      color: #fff;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      margin-top: 14px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .close-btn {
+      margin-top: 8px;
+      width: 100%;
+      padding: 9px;
+      background: #cbd5e1;
+      color: #1e293b;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    footer {
+      text-align: center;
+      padding: 22px;
+      background: linear-gradient(90deg, #bcc4d0 0%, #e5e9f0 50%, #b4becb 100%);
+      border-top: 1px solid #9aa5b4;
+      color: #1e293b;
+      font-size: 13px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <span class="logo-badge">TVTC</span>
+      <span>متجر تقنية الحاسب</span>
+    </div>
+    <button class="cart-btn" onclick="toggleCart()">سلة المشتريات (<span id="cart-count">0</span>)</button>
+  </header>
+
+  <section class="hero">
+    <h1>متجر TVTC لمكونات وملحقات الحاسب</h1>
+    <p>وحدات تخزين M.2 NVMe، شاشات قيمنق، كيبوردات ميكانيكية، وفأرات احترافية بأسعار السوق السعودي</p>
+  </section>
+
+  <div class="controls">
+    <input type="text" id="search-input" class="search-box" placeholder="ابحث عن منتج (مثل: Samsung 990، شاشة، كيبورد، M.2)..." oninput="applyFilters()" />
+    <div class="filters">
+      <button class="filter-btn active" onclick="setCategory('الكل', this)">الكل</button>
+      <button class="filter-btn" onclick="setCategory('ذاكرة M.2', this)">ذاكرة M.2</button>
+      <button class="filter-btn" onclick="setCategory('شاشات قيمنق', this)">شاشات قيمنق</button>
+      <button class="filter-btn" onclick="setCategory('كيبوردات', this)">كيبوردات</button>
+      <button class="filter-btn" onclick="setCategory('فأرات قيمنق', this)">فأرات قيمنق</button>
+      <button class="filter-btn" onclick="setCategory('سماعات ومايكات', this)">سماعات ومايكات</button>
+    </div>
+  </div>
+
+  <div class="grid" id="products-grid"></div>
+
+  <footer>
+    متجر TVTC الإلكتروني — مشروع طلابي لمادة تقنية الحاسب (الأسعار بالريال السعودي وفق متوسط السوق المحلي)
+  </footer>
+
+  <div class="modal" id="cart-modal">
+    <div class="modal-box">
+      <h3>سلة المشتريات — متجر TVTC</h3>
+      <div id="cart-items"></div>
+      <p><strong>الإجمالي: <span id="cart-total">0</span> ريال سعودي</strong></p>
+      <button class="checkout-btn" onclick="fakeCheckout()">إتمام طلب تجريبي</button>
+      <button class="close-btn" onclick="toggleCart()">إغلاق</button>
+    </div>
+  </div>
+
+  <script>
+    const IMG_M2_SAMSUNG = "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Samsung_980_PRO_PCIe_4.0_NVMe_M.2_SSD_1TB.jpg/640px-Samsung_980_PRO_PCIe_4.0_NVMe_M.2_SSD_1TB.jpg";
+    const IMG_M2_NVME = "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Kingston_NV1_500GB_M.2_2280_NVMe_SSD.jpg/640px-Kingston_NV1_500GB_M.2_2280_NVMe_SSD.jpg";
+    const IMG_M2_CRUCIAL = "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Crucial_P2_500GB_M.2_2280_NVMe_SSD.jpg/640px-Crucial_P2_500GB_M.2_2280_NVMe_SSD.jpg";
+    const IMG_MONITOR = "
