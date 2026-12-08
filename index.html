@@ -149,20 +149,21 @@
     .img-wrap {
       width: 100%;
       height: 195px;
-      background: linear-gradient(160deg, #f8fafc 0%, #e2e8f0 100%);
+      background: #ffffff;
       border-radius: 12px;
       overflow: hidden;
       border: 1px solid #cbd5e1;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 6px;
+      padding: 8px;
     }
 
     .img-wrap img {
       width: 100%;
       height: 100%;
-      object-fit: contain;
+      object-fit: cover;
+      border-radius: 8px;
     }
 
     .badge-row {
@@ -358,290 +359,13 @@
   </div>
 
   <script>
-    function buildArt(type, opts) {
-      var defs = '<defs>' +
-        '<linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f8fafc"/><stop offset="100%" stop-color="#e2e8f0"/></linearGradient>' +
-        '<linearGradient id="metalDark" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#334155"/><stop offset="100%" stop-color="#0f172a"/></linearGradient>' +
-        '<linearGradient id="silverPlate" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f1f5f9"/><stop offset="50%" stop-color="#cbd5e1"/><stop offset="100%" stop-color="#94a3b8"/></linearGradient>' +
-        '<linearGradient id="screenGlow" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e293b"/><stop offset="55%" stop-color="#334155"/><stop offset="100%" stop-color="#0f172a"/></linearGradient>' +
-        '<filter id="dropShadow" x="-10%" y="-10%" width="125%" height="125%"><feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.18"/></filter>' +
-      '</defs>';
-
-      var bodyArt = "";
-
-      if (type === "m2_heatsink") {
-        // شكل شريحة M.2 بمشتت حراري معدني وزعانف تبريد
-        bodyArt = '<g filter="url(#dropShadow)">' +
-          '<rect x="75" y="102" width="350" height="86" rx="8" fill="#1e293b"/>' +
-          '<rect x="52" y="118" width="24" height="54" rx="3" fill="#eab308"/>' +
-          '<rect x="57" y="128" width="19" height="6" fill="#1e293b"/>' +
-          '<rect x="105" y="110" width="305" height="70" rx="6" fill="url(#silverPlate)" stroke="#475569" stroke-width="2"/>' +
-          '<line x1="125" y1="118" x2="125" y2="172" stroke="#64748b" stroke-width="2"/>' +
-          '<line x1="145" y1="118" x2="145" y2="172" stroke="#64748b" stroke-width="2"/>' +
-          '<line x1="165" y1="118" x2="165" y2="172" stroke="#64748b" stroke-width="2"/>' +
-          '<line x1="185" y1="118" x2="185" y2="172" stroke="#64748b" stroke-width="2"/>' +
-          '<rect x="215" y="122" width="180" height="46" rx="5" fill="#0f172a"/>' +
-          '<text x="305" y="143" fill="#f8fafc" font-size="14" font-weight="bold" text-anchor="middle">' + opts.line1 + '</text>' +
-          '<text x="305" y="160" fill="#94a3b8" font-size="11" font-weight="bold" text-anchor="middle">' + opts.line2 + '</text>' +
-        '</g>';
-      } else if (type === "m2_bare") {
-        // شكل شريحة M.2 مكشوفة تظهر رقائق NAND والمتحكم والملصق
-        bodyArt = '<g filter="url(#dropShadow)">' +
-          '<rect x="72" y="106" width="356" height="78" rx="6" fill="#0f4c5c" stroke="#1e293b" stroke-width="2"/>' +
-          '<rect x="50" y="121" width="23" height="48" rx="3" fill="#f59e0b"/>' +
-          '<rect x="55" y="130" width="18" height="5" fill="#0f4c5c"/>' +
-          '<rect x="92" y="118" width="54" height="54" rx="4" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>' +
-          '<rect x="154" y="118" width="54" height="54" rx="4" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>' +
-          '<rect x="220" y="116" width="192" height="58" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>' +
-          '<rect x="228" y="124" width="6" height="42" fill="' + (opts.accent || '#334155') + '"/>' +
-          '<text x="322" y="142" fill="#0f172a" font-size="14" font-weight="bold" text-anchor="middle">' + opts.line1 + '</text>' +
-          '<text x="322" y="161" fill="#475569" font-size="11.5" font-weight="bold" text-anchor="middle">' + opts.line2 + '</text>' +
-        '</g>';
-      } else if (type === "monitor_flat") {
-        // شاشة قيمنق مسطحة بقاعدة هندسية وشاشة عرض تفصيلية
-        bodyArt = '<g filter="url(#dropShadow)">' +
-          '<rect x="234" y="198" width="32" height="44" fill="url(#silverPlate)" stroke="#64748b" stroke-width="1.5"/>' +
-          '<polygon points="168,248 332,248 312,236 188,236" fill="#334155"/>' +
-          '<rect x="85" y="34" width="330" height="168" rx="10" fill="url(#metalDark)" stroke="#64748b" stroke-width="3"/>' +
-          '<rect x="97" y="45" width="306" height="142" rx="4" fill="url(#screenGlow)"/>' +
-          '<polygon points="97,187 210,105 315,155 403,95 403,187" fill="#38bdf8" opacity="0.22"/>' +
-          '<circle cx="348" cy="78" r="22" fill="#e2e8f0" opacity="0.18"/>' +
-          '<text x="250" y="102" fill="#f8fafc" font-size="15" font-weight="bold" text-anchor="middle">' + opts.line1 + '</text>' +
-          '<text x="250" y="124" fill="#cbd5e1" font-size="12" text-anchor="middle">' + opts.line2 + '</text>' +
-          '<rect x="195" y="142" width="110" height="24" rx="12" fill="#0f172a" stroke="#94a3b8" stroke-width="1"/>' +
-          '<text x="250" y="158" fill="#f8fafc" font-size="11" font-weight="bold" text-anchor="middle">FAST IPS • 1ms</text>' +
-        '</g>';
-      } else if (type === "monitor_curved") {
-        // شاشة قيمنق منحنية عالية التردد
-        bodyArt = '<g filter="url(#dropShadow)">' +
-          '<path d="M 225 198 L 275 198 L 285 240 L 215 240 Z" fill="#475569"/>' +
-          '<path d="M 165 248 Q 250 238 335 248 L 320 256 Q 250 248 180 256 Z" fill="#1e293b"/>' +
-          '<path d="M 82 38 Q 250 22 418 38 L 418 194 Q 250 210 82 194 Z" fill="url(#metalDark)" stroke="#64748b" stroke-width="3"/>' +
-          '<path d="M 96 50 Q 250 36 404 50 L 404 180 Q 250 194 96 180 Z" fill="url(#screenGlow)"/>' +
-          '<path d="M 96 180 Q 190 115 270 148 T 404 92 L 404 180 Q 250 194 96 180 Z" fill="#94a3b8" opacity="0.22"/>' +
-          '<text x="250" y="100" fill="#f8fafc" font-size="15" font-weight="bold" text-anchor="middle">' + opts.line1 + '</text>' +
-          '<text x="250" y="122" fill="#e2e8f0" font-size="12" text-anchor="middle">' + opts.line2 + '</text>' +
-        '</g>';
-      } else if (type === "keyboard_full") {
-        // كيبورد ميكانيكي كامل مع صفوف مفاتيح ومسند معصم
-        var keys = "";
-        for (var r = 0; r < 4; r++) {
-          for (var c = 0; c < 12; c++) {
-            var kx = 82 + c * 28;
-            var ky = 92 + r * 24;
-            var kw = 23;
-            if (r === 3 && c === 4) { kw = 82; }
-            if (r === 3 && c > 4 && c < 8) continue;
-            keys += '<rect x="' + kx + '" y="' + ky + '" width="' + kw + '" height="18" rx="3" fill="#475569" stroke="#94a3b8" stroke-width="1"/>';
-          }
-        }
-        bodyArt = '<g filter="url(#dropShadow)">' +
-          '<rect x="64" y="80" width="372" height="118" rx="12" fill="url(#metalDark)" stroke="#64748b" stroke-width="2.5"/>' +
-          '<rect x="68" y="198" width="364" height="24" rx="6" fill="url(#silverPlate)" stroke="#94a3b8" stroke-width="1.5"/>' +
-          keys +
-          '<text x="250" y="56" fill="#1e293b" font-size="15" font-weight="bold" text-anchor="middle">' + opts.line1 + '</text>' +
-          '<text x="250" y="246" fill="#475569" font-size="11.5" font-weight="bold" text-anchor="middle">' + opts.line2 + '</text>' +
-        '</g>';
-      } else if (type === "keyboard_compact") {
-        // كيبورد مدمج 65% مع مقبض دوار معدني
-        var cKeys = "";
-        for (var cr = 0; cr < 4; cr++) {
-          for (var cc = 0; cc < 9; cc++) {
-            cKeys += '<rect x="' + (108 + cc * 26) + '" y="' + (94 + cr * 24) + '" width="21" height="18" rx="3" fill="#334155" stroke="#94a3b8" stroke-width="1"/>';
-          }
-        }
-        bodyArt = '<g filter="url(#dropShadow)">' +
-          '<rect x="92" y="82" width="316" height="114" rx="12" fill="url(#silverPlate)" stroke="#475569" stroke-width="2.5"/>' +
-          '<rect x="100" y="89" width="300" height="100" rx="8" fill="#0f172a"/>' +
-          cKeys +
-          '<circle cx="372" cy="103" r="10" fill="url(#silverPlate)" stroke="#475569" stroke-width="2"/>' +
-          '<text x="250" y="56" fill="#1e293b" font-size="15" font-weight="bold" text-anchor="middle">' + opts.line1 + '</text>' +
-          '<text x="250" y="224" fill="#475569" font-size="11.5" font-weight="bold" text-anchor="middle">' + opts.line2 + '</text>' +
-        '</g>';
-      } else if (type === "mouse_pro") {
-        // فأرة قيمنق احترافية خفيفة بانحناءات وعجلة تمرير وأزرار جانبية
-        bodyArt = '<g filter="url(#dropShadow)">' +
-          '<path d="M 192 125 C 192 62, 216 36, 250 36 C 284 36, 308 62, 308 125 L 304 212 C 302 242, 280 256, 250 256 C 220 256, 198 242, 196 212 Z" fill="' + (opts.bodyFill || 'url(#metalDark)') + '" stroke="#64748b" stroke-width="2.5"/>' +
-          '<path d="M 250 36 L 250 118" stroke="#64748b" stroke-width="2"/>' +
-          '<path d="M 193 118 L 307 118" stroke="#64748b" stroke-width="2"/>' +
-          '<rect x="242" y="66" width="16" height="34" rx="8" fill="#94a3b8" stroke="#1e293b" stroke-width="1.5"/>' +
-          '<rect x="187" y="132" width="7" height="22" rx="3" fill="#64748b"/>' +
-          '<rect x="187" y="160" width="7" height="22" rx="3" fill="#64748b"/>' +
-          '<text x="250" y="280" fill="#1e293b" font-size="13.5" font-weight="bold" text-anchor="middle">' + opts.line1 + ' • ' + opts.line2 + '</text>' +
-        '</g>';
-      } else if (type === "headset") {
-        // سماعة قيمنق بقوس رأس مبطن ووسائد أذن كبيرة
-        bodyArt = '<g filter="url(#dropShadow)">' +
-          '<path d="M 155 155 C 155 62, 345 62, 345 155" fill="none" stroke="url(#metalDark)" stroke-width="14" stroke-linecap="round"/>' +
-          '<path d="M 175 112 C 205 74, 295 74, 325 112" fill="none" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>' +
-          '<rect x="132" y="132" width="38" height="84" rx="16" fill="url(#metalDark)" stroke="#64748b" stroke-width="2.5"/>' +
-          '<rect x="142" y="142" width="18" height="64" rx="8" fill="#475569"/>' +
-          '<rect x="330" y="132" width="38" height="84" rx="16" fill="url(#metalDark)" stroke="#64748b" stroke-width="2.5"/>' +
-          '<rect x="340" y="142" width="18" height="64" rx="8" fill="#475569"/>' +
-          '<path d="M 150 212 Q 165 245 215 245" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round"/>' +
-          '<circle cx="218" cy="245" r="5" fill="#94a3b8"/>' +
-          '<text x="250" y="278" fill="#1e293b" font-size="13.5" font-weight="bold" text-anchor="middle">' + opts.line1 + ' • ' + opts.line2 + '</text>' +
-        '</g>';
-      } else {
-        // مايكروفون مكتبي بشبك معدني وقاعدة تثبيت
-        bodyArt = '<g filter="url(#dropShadow)">' +
-          '<ellipse cx="250" cy="248" rx="68" ry="14" fill="url(#metalDark)"/>' +
-          '<rect x="242" y="198" width="16" height="48" fill="url(#silverPlate)" stroke="#64748b" stroke-width="1.5"/>' +
-          '<path d="M 192 152 C 192 195, 308 195, 308 152" fill="none" stroke="#475569" stroke-width="6" stroke-linecap="round"/>' +
-          '<rect x="210" y="54" width="80" height="114" rx="40" fill="url(#metalDark)" stroke="#64748b" stroke-width="2.5"/>' +
-          '<rect x="218" y="62" width="64" height="62" rx="30" fill="#334155"/>' +
-          '<line x1="224" y1="80" x2="276" y2="80" stroke="#94a3b8" stroke-width="1.5"/>' +
-          '<line x1="224" y1="92" x2="276" y2="92" stroke="#94a3b8" stroke-width="1.5"/>' +
-          '<line x1="224" y1="104" x2="276" y2="104" stroke="#94a3b8" stroke-width="1.5"/>' +
-          '<circle cx="250" cy="146" r="6" fill="#22c55e"/>' +
-          '<text x="250" y="282" fill="#1e293b" font-size="13.5" font-weight="bold" text-anchor="middle">' + opts.line1 + ' • ' + opts.line2 + '</text>' +
-        '</g>';
-      }
-
-      var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="500" height="300" viewBox="0 0 500 300">' +
-        defs +
-        '<rect width="500" height="300" fill="url(#bgGrad)"/>' +
-        bodyArt +
-        '</svg>';
-      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    function backupPhoto(label) {
+      var clean = encodeURIComponent(label || "TVTC");
+      return "https://dummyimage.com/600x400/e2e8f0/1e293b.png&text=" + clean;
     }
 
     var products = [
-      { id: 1, name: "ذاكرة Samsung 9100 PRO M.2 NVMe 1TB", category: "ذاكرة M.2", spec: "PCIe 5.0 | 14,700MB/s", desc: "وحدة تخزين M.2 من الجيل الخامس فائقة السرعة للألعاب الثقيلة والمونتاج الاحترافي.", price: 1160, img: buildArt("m2_heatsink", { line1: "SAMSUNG 9100 PRO", line2: "1TB • PCIe 5.0 NVMe" }) },
-      { id: 2, name: "ذاكرة Samsung 990 PRO M.2 NVMe 1TB", category: "ذاكرة M.2", spec: "PCIe 4.0 | 7,450MB/s", desc: "ذاكرة M.2 NVMe PCIe 4.0 عالية الاعتمادية لتشغيل الألعاب وبرامج التصميم بسرعة فائقة.", price: 620, img: buildArt("m2_bare", { line1: "990 PRO • 1TB", line2: "7,450 MB/s PCIe 4.0", accent: "#0284c7" }) },
-      { id: 3, name: "ذاكرة Kingston NV3 M.2 NVMe 1TB", category: "ذاكرة M.2", spec: "PCIe 4.0 | 6,000MB/s", desc: "خيار عملي واقتصادي لتحديث أجهزة الحاسب المكتبية واللابتوب بسعة 1 تيرابايت.", price: 345, img: buildArt("m2_bare", { line1: "KINGSTON NV3", line2: "1TB • 6,000 MB/s", accent: "#dc2626" }) },
-      { id: 4, name: "ذاكرة Kingston NV3 M.2 NVMe 2TB", category: "ذاكرة M.2", spec: "PCIe 4.0 | 2TB", desc: "سعة 2 تيرابايت واسعة لتخزين مكتبات الألعاب الضخمة والملفات عالية الدقة.", price: 680, img: buildArt("m2_bare", { line1: "KINGSTON NV3", line2: "2TB • PCIe 4.0 NVMe", accent: "#059669" }) },
-      { id: 5, name: "ذاكرة Crucial P3 Plus M.2 NVMe 500GB", category: "ذاكرة M.2", spec: "PCIe 4.0 | 500GB", desc: "مناسبة لتثبيت نظام التشغيل والبرامج الأساسية بسرعة إقلاع عالية.", price: 215, img: buildArt("m2_bare", { line1: "CRUCIAL P3 PLUS", line2: "500GB • NVMe SSD", accent: "#475569" }) },
-      { id: 6, name: "شاشة ASUS ROG Strix XG27ACS مقاس 27 بوصة", category: "شاشات قيمنق", spec: "2K QHD | 180Hz | 1ms", desc: "لوحة Fast IPS بدقة 2560x1440 مع دعم G-SYNC وFreeSync ومنفذ USB-C.", price: 1399, img: buildArt("monitor_flat", { line1: "ROG STRIX XG27ACS", line2: "27\" QHD • 180Hz" }) },
-      { id: 7, name: "شاشة Samsung Odyssey G6 مقاس 27 بوصة", category: "شاشات قيمنق", spec: "2K QHD | 320Hz", desc: "معدل تحديث فائق السرعة للألعاب التنافسية مع دعم HDR وتباين ألوان غني.", price: 1199, img: buildArt("monitor_curved", { line1: "ODYSSEY G6", line2: "27\" QHD • 320Hz" }) },
-      { id: 8, name: "شاشة LG UltraGear 27GS60QC مقاس 27 بوصة", category: "شاشات قيمنق", spec: "180Hz | 1ms GtG", desc: "شاشة ألعاب سلسة بزمن استجابة 1 مللي ثانية وموازن اللون الأسود لكشف التفاصيل.", price: 799, img: buildArt("monitor_flat", { line1: "LG ULTRAGEAR", line2: "27\" • 180Hz • 1ms" }) },
-      { id: 9, name: "كيبورد Razer BlackWidow V4 ميكانيكي", category: "كيبوردات", spec: "Mechanical | Chroma RGB", desc: "مفاتيح ميكانيكية سريعة مع 6 أزرار ماكرو ومسند معصم مريح للألعاب الطويلة.", price: 599, img: buildArt("keyboard_full", { line1: "BLACKWIDOW V4", line2: "FULL MECHANICAL + WRIST REST" }) },
-      { id: 10, name: "كيبورد Glorious GMMK 3 مدمج 65%", category: "كيبوردات", spec: "Hot-Swappable | 65%", desc: "كيبورد ميكانيكي مدمج قابل للتخصيص وتبديل السويتشات مع مقبض تحكم بالصوت.", price: 479, img: buildArt("keyboard_compact", { line1: "GLORIOUS GMMK 3", line2: "65% COMPACT + ROTARY KNOB" }) },
-      { id: 11, name: "كيبورد Razer Ornata V3 X للألعاب", category: "كيبوردات", spec: "Low-Profile | RGB", desc: "مفاتيح منخفضة الارتفاع وهادئة مع مقاومة للسوائل وتصميم مريح للكتابة واللعب.", price: 199, img: buildArt("keyboard_full", { line1: "ORNATA V3 X", line2: "LOW-PROFILE GAMING KEYBOARD" }) },
-      { id: 12, name: "فأرة Logitech G PRO X Superlight لاسلكية", category: "فأرات قيمنق", spec: "63g | HERO 25K DPI", desc: "فأرة احترافية فائقة الخفة بأقل من 63 جرام ومستشعر عالي الدقة للرياضات الإلكترونية.", price: 499, img: buildArt("mouse_pro", { line1: "G PRO X SUPERLIGHT", line2: "63g • 25K DPI", bodyFill: "url(#metalDark)" }) },
-      { id: 13, name: "فأرة Logitech G PRO 2 Lightspeed فضية", category: "فأرات قيمنق", spec: "44K DPI | USB-C", desc: "مستشعر HERO 2 بدقة 44 ألف نقطة مع 8 أزرار قابلة للبرمجة وشحن سريع.", price: 454, img: buildArt("mouse_pro", { line1: "G PRO 2 LIGHTSPEED", line2: "44K DPI • WIRELESS", bodyFill: "url(#silverPlate)" }) },
-      { id: 14, name: "سماعة HyperX Cloud III قيمنق محيطية", category: "سماعات ومايكات", spec: "DTS Spatial Audio", desc: "وسائد ميموري فوم فائقة الراحة مع مايك عازل للضوضاء وصوت نقي للألعاب.", price: 369, img: buildArt("headset", { line1: "HYPERX CLOUD III", line2: "DTS SPATIAL AUDIO" }) },
-      { id: 15, name: "مايكروفون HyperX SoloCast USB", category: "سماعات ومايكات", spec: "Plug & Play | Tap-to-Mute", desc: "مايكروفون مكتبي بصوت واضح للبث والألعاب والدراسة عن بعد مع زر كتم باللمس.", price: 229, img: buildArt("mic", { line1: "HYPERX SOLOCAST", line2: "USB STUDIO MIC" }) }
-    ];
-
-    var currentCategory = "الكل";
-    var cart = [];
-
-    function renderProducts(list) {
-      var grid = document.getElementById("products-grid");
-      if (!grid) return;
-      if (list.length === 0) {
-        grid.innerHTML = "<p style='grid-column: 1/-1; text-align:center; color:#475569;'>لا توجد منتجات مطابقة لبحثك.</p>";
-        return;
-      }
-      var html = "";
-      for (var i = 0; i < list.length; i++) {
-        var p = list[i];
-        html += '<div class="card">' +
-          '<div>' +
-            '<div class="img-wrap"><img src="' + p.img + '" alt="' + p.name + '" /></div>' +
-            '<div class="badge-row">' +
-              '<span class="category">' + p.category + '</span>' +
-              '<span class="spec-tag">' + p.spec + '</span>' +
-            '</div>' +
-            '<h3 class="title">' + p.name + '</h3>' +
-            '<p class="desc">' + p.desc + '</p>' +
-          '</div>' +
-          '<div>' +
-            '<div class="price-box">' +
-              '<span class="price">' + p.price.toLocaleString() + '</span>' +
-              '<span class="currency">ريال سعودي</span>' +
-            '</div>' +
-            '<button class="add-btn" onclick="addToCart(' + p.id + ')">أضف إلى السلة</button>' +
-          '</div>' +
-        '</div>';
-      }
-      grid.innerHTML = html;
-    }
-
-    function setCategory(cat, btn) {
-      currentCategory = cat;
-      var btns = document.querySelectorAll(".filter-btn");
-      for (var i = 0; i < btns.length; i++) {
-        btns[i].classList.remove("active");
-      }
-      if (btn) btn.classList.add("active");
-      applyFilters();
-    }
-
-    function applyFilters() {
-      var inputEl = document.getElementById("search-input");
-      var query = inputEl ? inputEl.value.trim().toLowerCase() : "";
-      var filtered = [];
-      for (var i = 0; i < products.length; i++) {
-        var p = products[i];
-        var matchCat = (currentCategory === "الكل") || (p.category === currentCategory);
-        var matchSearch =
-          p.name.toLowerCase().indexOf(query) !== -1 ||
-          p.desc.toLowerCase().indexOf(query) !== -1 ||
-          p.spec.toLowerCase().indexOf(query) !== -1;
-        if (matchCat && matchSearch) {
-          filtered.push(p);
-        }
-      }
-      renderProducts(filtered);
-    }
-
-    function addToCart(id) {
-      for (var i = 0; i < products.length; i++) {
-        if (products[i].id === id) {
-          cart.push(products[i]);
-          break;
-        }
-      }
-      updateCartUI();
-    }
-
-    function updateCartUI() {
-      document.getElementById("cart-count").innerText = cart.length;
-      var itemsDiv = document.getElementById("cart-items");
-      if (cart.length === 0) {
-        itemsDiv.innerHTML = "<p>السلة فارغة حالياً.</p>";
-      } else {
-        var html = "";
-        for (var i = 0; i < cart.length; i++) {
-          html += '<div class="cart-item">' +
-            '<span>' + cart[i].name + '</span>' +
-            '<span>' + cart[i].price.toLocaleString() + ' ر.س <button class="remove-btn" onclick="removeItem(' + i + ')">حذف</button></span>' +
-          '</div>';
-        }
-        itemsDiv.innerHTML = html;
-      }
-      var total = 0;
-      for (var j = 0; j < cart.length; j++) {
-        total += cart[j].price;
-      }
-      document.getElementById("cart-total").innerText = total.toLocaleString();
-    }
-
-    function removeItem(idx) {
-      cart.splice(idx, 1);
-      updateCartUI();
-    }
-
-    function toggleCart() {
-      var modal = document.getElementById("cart-modal");
-      modal.style.display = (modal.style.display === "flex") ? "none" : "flex";
-      updateCartUI();
-    }
-
-    function fakeCheckout() {
-      if (cart.length === 0) {
-        alert("أضف منتجاً إلى السلة أولاً!");
-        return;
-      }
-      alert("تم تسجيل طلبك التجريبي بنجاح في متجر TVTC!");
-      cart = [];
-      updateCartUI();
-      toggleCart();
-    }
-
-    renderProducts(products);
-  </script>
-</body>
-</html>
+      { id: 1, name: "ذاكرة Samsung 9100 PRO M.2 NVMe 1TB", category: "ذاكرة M.2", spec: "PCIe 5.0 | 14,700MB/s", desc: "وحدة تخزين M.2 من الجيل الخامس فائقة السرعة للألعاب الثقيلة والمونتاج الاحترافي.", price: 1160, img: "https://images.unsplash.com/photo-1591488320449-011701bb6704?w=600&q=80", fb: "Samsung+9100+PRO+M.2" },
+      { id: 2, name: "ذاكرة Samsung 990 PRO M.2 NVMe 1TB", category: "ذاكرة M.2", spec: "PCIe 4.0 | 7,450MB/s", desc: "ذاكرة M.2 NVMe PCIe 4.0 عالية الاعتمادية لتشغيل الألعاب وبرامج التصميم بسرعة فائقة.", price: 1144, img: "https://images.unsplash.com/photo-1562976540-1502c2145186?w=600&q=80", fb: "Samsung+990+PRO+M.2" },
+      { id: 3, name: "ذاكرة Kingston NV3 M.2 NVMe 1TB", category: "ذاكرة M.2", spec: "PCIe 4.0 | 6,000MB/s", desc: "خيار عملي واقتصادي لتحديث أجهزة الحاسب المكتبية واللابتوب بسعة 1 تيرابايت.", price: 749, img: "https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=600&q=80", fb: "Kingston+NV3+1TB" },
+      { id: 4, name: "ذاكرة Kingston NV3 M.2 NVMe 2TB", category: "ذاكرة M.2", spec: "PCIe 4.0 | 2TB", desc: "سعة 2 تيرابايت واسعة لتخزين مكتبات الألعاب الضخ
