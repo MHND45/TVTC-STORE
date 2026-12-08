@@ -65,11 +65,11 @@
 
     .hero {
       text-align: center;
-      padding: 34px 20px 18px;
+      padding: 32px 20px 16px;
     }
 
     .hero h1 {
-      margin: 0 0 10px;
+      margin: 0 0 8px;
       font-size: 28px;
       color: #1e293b;
     }
@@ -149,19 +149,20 @@
     .img-wrap {
       width: 100%;
       height: 190px;
-      background: linear-gradient(160deg, #f8fafc 0%, #e2e8f0 100%);
+      background: #f8fafc;
       border-radius: 12px;
       overflow: hidden;
       border: 1px solid #cbd5e1;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 6px;
     }
 
-    .img-wrap svg {
+    .img-wrap img {
       width: 100%;
       height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .badge-row {
@@ -241,3 +242,184 @@
 
     .modal {
       display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      justify-content: center;
+      align-items: center;
+      z-index: 30;
+    }
+
+    .modal-box {
+      background: #f8fafc;
+      color: #1e293b;
+      width: 92%;
+      max-width: 470px;
+      border-radius: 14px;
+      padding: 22px;
+      border: 2px solid #94a3b8;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 0;
+      border-bottom: 1px solid #cbd5e1;
+      font-size: 13px;
+    }
+
+    .remove-btn {
+      background: #dc2626;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      padding: 3px 8px;
+      cursor: pointer;
+      margin-right: 6px;
+    }
+
+    .checkout-btn {
+      width: 100%;
+      background: #1e293b;
+      color: #fff;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      margin-top: 14px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .close-btn {
+      margin-top: 8px;
+      width: 100%;
+      padding: 9px;
+      background: #cbd5e1;
+      color: #1e293b;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    footer {
+      text-align: center;
+      padding: 22px;
+      background: linear-gradient(90deg, #bcc4d0 0%, #e5e9f0 50%, #b4becb 100%);
+      border-top: 1px solid #9aa5b4;
+      color: #1e293b;
+      font-size: 13px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <span class="logo-badge">TVTC</span>
+      <span>متجر تقنية الحاسب</span>
+    </div>
+    <button class="cart-btn" onclick="toggleCart()">سلة المشتريات (<span id="cart-count">0</span>)</button>
+  </header>
+
+  <section class="hero">
+    <h1>متجر TVTC لمكونات وملحقات الحاسب</h1>
+    <p>وحدات تخزين M.2 NVMe، شاشات قيمنق، كيبوردات ميكانيكية، وفأرات احترافية بأسعار السوق السعودي</p>
+  </section>
+
+  <div class="controls">
+    <input type="text" id="search-input" class="search-box" placeholder="ابحث عن منتج (مثل: Samsung 990، شاشة، كيبورد، M.2)..." oninput="filterCards()" />
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterByCat('الكل', this)">الكل</button>
+      <button class="filter-btn" onclick="filterByCat('ذاكرة M.2', this)">ذاكرة M.2</button>
+      <button class="filter-btn" onclick="filterByCat('شاشات قيمنق', this)">شاشات قيمنق</button>
+      <button class="filter-btn" onclick="filterByCat('كيبوردات', this)">كيبوردات</button>
+      <button class="filter-btn" onclick="filterByCat('فأرات قيمنق', this)">فأرات قيمنق</button>
+      <button class="filter-btn" onclick="filterByCat('سماعات ومايكات', this)">سماعات ومايكات</button>
+    </div>
+  </div>
+
+  <div class="grid" id="products-grid">
+
+    <div class="card" data-cat="ذاكرة M.2">
+      <div>
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&w=600&q=80" alt="Samsung 9100 PRO M.2" onerror="this.onerror=null;this.src='https://dummyimage.com/600x400/1e293b/f8fafc.png&text=Samsung+9100+PRO+M.2';" />
+        </div>
+        <div class="badge-row">
+          <span class="category">ذاكرة M.2</span>
+          <span class="spec-tag">PCIe 5.0 | 14,700MB/s</span>
+        </div>
+        <h3 class="title">ذاكرة Samsung 9100 PRO M.2 NVMe 1TB</h3>
+        <p class="desc">وحدة تخزين M.2 من الجيل الخامس فائقة السرعة للألعاب الثقيلة والمونتاج الاحترافي.</p>
+      </div>
+      <div>
+        <div class="price-box"><span class="price">1,160</span><span class="currency">ريال سعودي</span></div>
+        <button class="add-btn" onclick="addItem('ذاكرة Samsung 9100 PRO M.2 NVMe 1TB', 1160)">أضف إلى السلة</button>
+      </div>
+    </div>
+
+    <div class="card" data-cat="ذاكرة M.2">
+      <div>
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1562976540-1502c2145186?auto=format&fit=crop&w=600&q=80" alt="Samsung 990 PRO M.2" onerror="this.onerror=null;this.src='https://dummyimage.com/600x400/0f172a/f8fafc.png&text=Samsung+990+PRO+M.2';" />
+        </div>
+        <div class="badge-row">
+          <span class="category">ذاكرة M.2</span>
+          <span class="spec-tag">PCIe 4.0 | 7,450MB/s</span>
+        </div>
+        <h3 class="title">ذاكرة Samsung 990 PRO M.2 NVMe 1TB</h3>
+        <p class="desc">ذاكرة M.2 NVMe PCIe 4.0 عالية الاعتمادية لتشغيل الألعاب وبرامج التصميم بسرعة فائقة.</p>
+      </div>
+      <div>
+        <div class="price-box"><span class="price">1,144</span><span class="currency">ريال سعودي</span></div>
+        <button class="add-btn" onclick="addItem('ذاكرة Samsung 990 PRO M.2 NVMe 1TB', 1144)">أضف إلى السلة</button>
+      </div>
+    </div>
+
+    <div class="card" data-cat="ذاكرة M.2">
+      <div>
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=600&q=80" alt="Kingston NV3 M.2 1TB" onerror="this.onerror=null;this.src='https://dummyimage.com/600x400/334155/f8fafc.png&text=Kingston+NV3+1TB';" />
+        </div>
+        <div class="badge-row">
+          <span class="category">ذاكرة M.2</span>
+          <span class="spec-tag">PCIe 4.0 | 6,000MB/s</span>
+        </div>
+        <h3 class="title">ذاكرة Kingston NV3 M.2 NVMe 1TB</h3>
+        <p class="desc">خيار عملي واقتصادي لتحديث أجهزة الحاسب المكتبية واللابتوب بسعة 1 تيرابايت.</p>
+      </div>
+      <div>
+        <div class="price-box"><span class="price">749</span><span class="currency">ريال سعودي</span></div>
+        <button class="add-btn" onclick="addItem('ذاكرة Kingston NV3 M.2 NVMe 1TB', 749)">أضف إلى السلة</button>
+      </div>
+    </div>
+
+    <div class="card" data-cat="ذاكرة M.2">
+      <div>
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80" alt="Kingston NV3 M.2 2TB" onerror="this.onerror=null;this.src='https://dummyimage.com/600x400/334155/f8fafc.png&text=Kingston+NV3+2TB';" />
+        </div>
+        <div class="badge-row">
+          <span class="category">ذاكرة M.2</span>
+          <span class="spec-tag">PCIe 4.0 | 2TB</span>
+        </div>
+        <h3 class="title">ذاكرة Kingston NV3 M.2 NVMe 2TB</h3>
+        <p class="desc">سعة 2 تيرابايت واسعة لتخزين مكتبات الألعاب الضخمة والملفات عالية الدقة.</p>
+      </div>
+      <div>
+        <div class="price-box"><span class="price">899</span><span class="currency">ريال سعودي</span></div>
+        <button class="add-btn" onclick="addItem('ذاكرة Kingston NV3 M.2 NVMe 2TB', 899)">أضف إلى السلة</button>
+      </div>
+    </div>
+
+    <div class="card" data-cat="ذاكرة M.2">
+      <div>
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1555617778-02518510b9fa?auto=format&fit=crop&w=600&q=80" alt="Crucial P3 Plus M.2" onerror="this.onerror=null;this.src='https://dummyimage.com/600x400/475569/f8fafc.png&text=Crucial+P3+Plus';" />
+        </div>
+        <div class="badge-row">
+          <span class="category">ذاكرة M.2</span>
+          <span class="spec-tag">PCIe
