@@ -8,6 +8,7 @@
     * {
       box-sizing: border-box;
       font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      pointer-events: auto;
     }
 
     body {
@@ -26,7 +27,7 @@
       align-items: center;
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 50;
       box-shadow: 0 4px 12px rgba(31, 41, 55, 0.12);
     }
 
@@ -88,6 +89,8 @@
       flex-direction: column;
       gap: 14px;
       align-items: center;
+      position: relative;
+      z-index: 10;
     }
 
     .search-box {
@@ -113,11 +116,17 @@
       background: linear-gradient(180deg, #ffffff 0%, #dfe4ec 100%);
       color: #2c3545;
       border: 1px solid #aeb8c7;
-      padding: 8px 16px;
+      padding: 9px 18px;
       border-radius: 20px;
       cursor: pointer;
-      font-size: 13px;
-      font-weight: 600;
+      font-size: 13.5px;
+      font-weight: 700;
+      user-select: none;
+    }
+
+    .filter-btn:hover {
+      border-color: #334155;
+      background: #e2e8f0;
     }
 
     .filter-btn.active {
@@ -133,6 +142,8 @@
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
       gap: 22px;
+      position: relative;
+      z-index: 5;
     }
 
     .card {
@@ -247,7 +258,7 @@
       background: rgba(15, 23, 42, 0.6);
       justify-content: center;
       align-items: center;
-      z-index: 30;
+      z-index: 100;
     }
 
     .modal-box {
@@ -321,7 +332,7 @@
       <span class="logo-badge">TVTC</span>
       <span>متجر تقنية الحاسب</span>
     </div>
-    <button class="cart-btn" onclick="toggleCart()">سلة المشتريات (<span id="cart-count">0</span>)</button>
+    <button type="button" id="open-cart-btn" class="cart-btn">سلة المشتريات (<span id="cart-count">0</span>)</button>
   </header>
 
   <section class="hero">
@@ -330,14 +341,14 @@
   </section>
 
   <div class="controls">
-    <input type="text" id="search-input" class="search-box" placeholder="ابحث عن منتج (مثل: Samsung 990، شاشة، كيبورد، M.2)..." oninput="filterCards()" />
-    <div class="filters">
-      <button class="filter-btn active" onclick="filterByCat('الكل', this)">الكل</button>
-      <button class="filter-btn" onclick="filterByCat('ذاكرة M.2', this)">ذاكرة M.2</button>
-      <button class="filter-btn" onclick="filterByCat('شاشات قيمنق', this)">شاشات قيمنق</button>
-      <button class="filter-btn" onclick="filterByCat('كيبوردات', this)">كيبوردات</button>
-      <button class="filter-btn" onclick="filterByCat('فأرات قيمنق', this)">فأرات قيمنق</button>
-      <button class="filter-btn" onclick="filterByCat('سماعات ومايكات', this)">سماعات ومايكات</button>
+    <input type="text" id="search-input" class="search-box" placeholder="ابحث عن منتج (مثل: Samsung 990، شاشة، كيبورد، M.2)..." />
+    <div class="filters" id="filters-bar">
+      <button type="button" class="filter-btn active" data-cat="الكل">الكل</button>
+      <button type="button" class="filter-btn" data-cat="ذاكرة M.2">ذاكرة M.2</button>
+      <button type="button" class="filter-btn" data-cat="شاشات قيمنق">شاشات قيمنق</button>
+      <button type="button" class="filter-btn" data-cat="كيبوردات">كيبوردات</button>
+      <button type="button" class="filter-btn" data-cat="فأرات قيمنق">فأرات قيمنق</button>
+      <button type="button" class="filter-btn" data-cat="سماعات ومايكات">سماعات ومايكات</button>
     </div>
   </div>
 
@@ -357,7 +368,7 @@
       </div>
       <div>
         <div class="price-box"><span class="price">1,160</span><span class="currency">ريال سعودي</span></div>
-        <button class="add-btn" onclick="addItem('ذاكرة Samsung 9100 PRO M.2 NVMe 1TB', 1160)">أضف إلى السلة</button>
+        <button type="button" class="add-btn" data-name="ذاكرة Samsung 9100 PRO M.2 NVMe 1TB" data-price="1160">أضف إلى السلة</button>
       </div>
     </div>
 
@@ -375,7 +386,7 @@
       </div>
       <div>
         <div class="price-box"><span class="price">1,144</span><span class="currency">ريال سعودي</span></div>
-        <button class="add-btn" onclick="addItem('ذاكرة Samsung 990 PRO M.2 NVMe 1TB', 1144)">أضف إلى السلة</button>
+        <button type="button" class="add-btn" data-name="ذاكرة Samsung 990 PRO M.2 NVMe 1TB" data-price="1144">أضف إلى السلة</button>
       </div>
     </div>
 
@@ -393,7 +404,7 @@
       </div>
       <div>
         <div class="price-box"><span class="price">749</span><span class="currency">ريال سعودي</span></div>
-        <button class="add-btn" onclick="addItem('ذاكرة Kingston NV3 M.2 NVMe 1TB', 749)">أضف إلى السلة</button>
+        <button type="button" class="add-btn" data-name="ذاكرة Kingston NV3 M.2 NVMe 1TB" data-price="749">أضف إلى السلة</button>
       </div>
     </div>
 
@@ -411,7 +422,7 @@
       </div>
       <div>
         <div class="price-box"><span class="price">899</span><span class="currency">ريال سعودي</span></div>
-        <button class="add-btn" onclick="addItem('ذاكرة Kingston NV3 M.2 NVMe 2TB', 899)">أضف إلى السلة</button>
+        <button type="button" class="add-btn" data-name="ذاكرة Kingston NV3 M.2 NVMe 2TB" data-price="899">أضف إلى السلة</button>
       </div>
     </div>
 
@@ -422,4 +433,312 @@
         </div>
         <div class="badge-row">
           <span class="category">ذاكرة M.2</span>
-          <span class="spec-tag">PCIe
+          <span class="spec-tag">PCIe 4.0 | 500GB</span>
+        </div>
+        <h3 class="title">ذاكرة Crucial P3 Plus M.2 NVMe 500GB</h3>
+        <p class="desc">مناسبة لتثبيت نظام التشغيل والبرامج الأساسية بسرعة إقلاع عالية.</p>
+      </div>
+      <div>
+        <div class="price-box"><span class="price">465</span><span class="currency">ريال سعودي</span></div>
+        <button type="button" class="add-btn" data-name="ذاكرة Crucial P3 Plus M.2 NVMe 500GB" data-price="465">أضف إلى السلة</button>
+      </div>
+    </div>
+
+    <div class="card" data-cat="شاشات قيمنق">
+      <div>
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=600&q=80" alt="ASUS ROG Strix XG27ACS" onerror="this.onerror=null;this.src='https://dummyimage.com/600x400/1e293b/f8fafc.png&text=ASUS+ROG+27+Monitor';" />
+        </div>
+        <div class="badge-row">
+          <span class="category">شاشات قيمنق</span>
+          <span class="spec-tag">2K QHD | 180Hz | 1ms</span>
+        </div>
+        <h3 class="title">شاشة ASUS ROG Strix XG27ACS مقاس 27 بوصة</h3>
+        <p class="desc">لوحة Fast IPS بدقة 2560x1440 مع دعم G-SYNC وFreeSync ومنفذ USB-C.</p>
+      </div>
+      <div>
+        <div class="price-box"><span class="price">1,275</span><span class="currency">ريال سعودي</span></div>
+        <button type="button" class="add-btn" data-name="شاشة ASUS ROG Strix XG27ACS 27" data-price="1275">أضف إلى السلة</button>
+      </div>
+    </div>
+
+    <div class="card" data-cat="شاشات قيمنق">
+      <div>
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=600&q=80" alt="Samsung Odyssey G6" onerror="this.onerror=null;this.src='https://dummyimage.com/600x400/0f172a/f8fafc.png&text=Samsung+Odyssey+G6';" />
+        </div>
+        <div class="badge-row">
+          <span class="category">شاشات قيمنق</span>
+          <span class="spec-tag">2K QHD | 320Hz</span>
+        </div>
+        <h3 class="title">شاشة Samsung Odyssey G6 مقاس 27 بوصة</h3>
+        <p class="desc">معدل تحديث فائق السرعة للألعاب التنافسية مع دعم HDR وتباين ألوان غني.</p>
+      </div>
+      <div>
+        <div class="price-box"><span class="price">1,199</span><span class="currency">ريال سعودي</span></div>
+        <button type="button" class="add-btn" data-name="شاشة Samsung Odyssey G6 27" data-price="1199">أضف إلى السلة</button>
+      </div>
+    </div>
+
+    <div class="card" data-cat="شاشات قيمنق">
+      <div>
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1593640408182-31c70c8268f5?auto=format&fit=crop&w=600&q=80" alt="LG UltraGear 27" onerror="this.onerror=null;this.src='https://dummyimage.com/600x400/334155/f8fafc.png&text=LG+UltraGear+27';" />
+        </div>
+        <div class="badge-row">
+          <span class="category">شاشات قيمنق</span>
+          <span class="spec-tag">180Hz | 1ms GtG</span>
+        </div>
+        <h3 class="title">شاشة LG UltraGear 27GS75Q مقاس 27 بوصة</h3>
+        <p class="desc">شاشة ألعاب سلسة بزمن استجابة 1 مللي ثانية وموازن اللون الأسود لكشف التفاصيل.</p>
+      </div>
+      <div>
+        <div class="price-box"><span class="price">1,150</span><span class="currency">ريال سعودي</span></div>
+        <button type="button" class="add-btn" data-name="شاشة LG UltraGear 27GS75Q" data-price="1150">أضف إلى السلة</button>
+      </div>
+    </div>
+
+    <div class="card" data-cat="كيبوردات">
+      <div>
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=600&q=80" alt="Razer BlackWidow V4" onerror="this.onerror=null;this.src='https://dummyimage.com/600x400/1e293b/f8fafc.png&text=Razer+BlackWidow+V4';" />
+        </div>
+        <div class="badge-row">
+          <span class="category">كيبوردات</span>
+          <span class="spec-tag">Mechanical | Chroma RGB</span>
+        </div>
+        <h3 class="title">كيبورد Razer BlackWidow V4 ميكانيكي</h3>
+        <p class="desc">مفاتيح ميكانيكية سريعة مع 6 أزرار ماكرو ومسند معصم مريح للألعاب الطويلة.</p>
+      </div>
+      <div>
+        <div class="price-box"><span class="price">599</span><span class="currency">ريال سعودي</span></div>
+        <button type="button" class="add-btn" data-name="كيبورد Razer BlackWidow V4" data-price="599">أضف إلى السلة</button>
+      </div>
+    </div>
+
+    <div class="card" data-cat="كيبوردات">
+      <div>
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1511467687858-23d96c32e4ae?auto=format&fit=crop&w=600&q=80" alt="Glorious GMMK 3" onerror="this.onerror=null;this.src='https://dummyimage.com/600x400/475569/f8fafc.png&text=Glorious+GMMK+3';" />
+        </div>
+        <div class="badge-row">
+          <span class="category">كيبوردات</span>
+          <span class="spec-tag">Hot-Swappable | 65%</span>
+        </div>
+        <h3 class="title">كيبورد Glorious GMMK 3 مدمج 65%</h3>
+        <p class="desc">كيبورد ميكانيكي مدمج قابل للتخصيص وتبديل السويتشات مع مقبض تحكم بالصوت.</p>
+      </div>
+      <div>
+        <div class="price-box"><span class="price">479</span><span class="currency">ريال سعودي</span></div>
+        <button type="button" class="add-btn" data-name="كيبورد Glorious GMMK 3" data-price="479">أضف إلى السلة</button>
+      </div>
+    </div>
+
+    <div class="card" data-cat="فأرات قيمنق">
+      <div>
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?auto=format&fit=crop&w=600&q=80" alt="Logitech G PRO X Superlight" onerror="this.onerror=null;this.src='https://dummyimage.com/600x400/0f172a/f8fafc.png&text=Logitech+G+PRO+X';" />
+        </div>
+        <div class="badge-row">
+          <span class="category">فأرات قيمنق</span>
+          <span class="spec-tag">63g | HERO 25K DPI</span>
+        </div>
+        <h3 class="title">فأرة Logitech G PRO X Superlight لاسلكية</h3>
+        <p class="desc">فأرة احترافية فائقة الخفة بأقل من 63 جرام ومستشعر عالي الدقة للرياضات الإلكترونية.</p>
+      </div>
+      <div>
+        <div class="price-box"><span class="price">499</span><span class="currency">ريال سعودي</span></div>
+        <button type="button" class="add-btn" data-name="فأرة Logitech G PRO X Superlight" data-price="499">أضف إلى السلة</button>
+      </div>
+    </div>
+
+    <div class="card" data-cat="فأرات قيمنق">
+      <div>
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?auto=format&fit=crop&w=600&q=80" alt="Logitech G PRO 2 Lightspeed" onerror="this.onerror=null;this.src='https://dummyimage.com/600x400/64748b/f8fafc.png&text=Logitech+G+PRO+2';" />
+        </div>
+        <div class="badge-row">
+          <span class="category">فأرات قيمنق</span>
+          <span class="spec-tag">44K DPI | USB-C</span>
+        </div>
+        <h3 class="title">فأرة Logitech G PRO 2 Lightspeed فضية/بيضاء</h3>
+        <p class="desc">مستشعر HERO 2 بدقة 44 ألف نقطة مع 8 أزرار قابلة للبرمجة وشحن سريع.</p>
+      </div>
+      <div>
+        <div class="price-box"><span class="price">454</span><span class="currency">ريال سعودي</span></div>
+        <button type="button" class="add-btn" data-name="فأرة Logitech G PRO 2 Lightspeed" data-price="454">أضف إلى السلة</button>
+      </div>
+    </div>
+
+    <div class="card" data-cat="سماعات ومايكات">
+      <div>
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1599669454699-248893623440?auto=format&fit=crop&w=600&q=80" alt="HyperX Cloud III" onerror="this.onerror=null;this.src='https://dummyimage.com/600x400/1e293b/f8fafc.png&text=HyperX+Cloud+III';" />
+        </div>
+        <div class="badge-row">
+          <span class="category">سماعات ومايكات</span>
+          <span class="spec-tag">DTS Spatial Audio</span>
+        </div>
+        <h3 class="title">سماعة HyperX Cloud III قيمنق محيطية</h3>
+        <p class="desc">وسائد ميموري فوم فائقة الراحة مع مايك عازل للضوضاء وصوت نقي للألعاب.</p>
+      </div>
+      <div>
+        <div class="price-box"><span class="price">369</span><span class="currency">ريال سعودي</span></div>
+        <button type="button" class="add-btn" data-name="سماعة HyperX Cloud III" data-price="369">أضف إلى السلة</button>
+      </div>
+    </div>
+
+    <div class="card" data-cat="سماعات ومايكات">
+      <div>
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=600&q=80" alt="HyperX SoloCast" onerror="this.onerror=null;this.src='https://dummyimage.com/600x400/334155/f8fafc.png&text=HyperX+SoloCast';" />
+        </div>
+        <div class="badge-row">
+          <span class="category">سماعات ومايكات</span>
+          <span class="spec-tag">Plug & Play | Tap-to-Mute</span>
+        </div>
+        <h3 class="title">مايكروفون HyperX SoloCast USB</h3>
+        <p class="desc">مايكروفون مكتبي بصوت واضح للبث والألعاب والدراسة عن بعد مع زر كتم باللمس.</p>
+      </div>
+      <div>
+        <div class="price-box"><span class="price">229</span><span class="currency">ريال سعودي</span></div>
+        <button type="button" class="add-btn" data-name="مايكروفون HyperX SoloCast USB" data-price="229">أضف إلى السلة</button>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    متجر TVTC الإلكتروني — مشروع طلابي لمادة تقنية الحاسب (الأسعار بالريال السعودي وفق متوسط السوق المحلي)
+  </footer>
+
+  <div class="modal" id="cart-modal">
+    <div class="modal-box">
+      <h3>سلة المشتريات — متجر TVTC</h3>
+      <div id="cart-items"></div>
+      <p><strong>الإجمالي: <span id="cart-total">0</span> ريال سعودي</strong></p>
+      <button type="button" class="checkout-btn" id="checkout-btn">إتمام طلب تجريبي</button>
+      <button type="button" class="close-btn" id="close-cart-btn">إغلاق</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var activeCat = "الكل";
+      var cart = [];
+
+      function applyFilter() {
+        var searchEl = document.getElementById("search-input");
+        var q = searchEl ? searchEl.value.trim().toLowerCase() : "";
+        var cards = document.querySelectorAll("#products-grid .card");
+        for (var i = 0; i < cards.length; i++) {
+          var card = cards[i];
+          var cat = card.getAttribute("data-cat") || "";
+          var txt = (card.innerText || card.textContent || "").toLowerCase();
+          var matchCat = (activeCat === "الكل" || cat === activeCat);
+          var matchSearch = (q === "" || txt.indexOf(q) !== -1);
+          card.style.display = (matchCat && matchSearch) ? "flex" : "none";
+        }
+      }
+
+      var filterBtns = document.querySelectorAll("#filters-bar .filter-btn");
+      for (var b = 0; b < filterBtns.length; b++) {
+        filterBtns[b].addEventListener("click", function (e) {
+          e.preventDefault();
+          activeCat = this.getAttribute("data-cat") || "الكل";
+          for (var k = 0; k < filterBtns.length; k++) {
+            filterBtns[k].classList.remove("active");
+          }
+          this.classList.add("active");
+          applyFilter();
+        });
+      }
+
+      var searchInput = document.getElementById("search-input");
+      if (searchInput) {
+        searchInput.addEventListener("input", applyFilter);
+      }
+
+      function renderCart() {
+        var countEl = document.getElementById("cart-count");
+        var itemsEl = document.getElementById("cart-items");
+        var totalEl = document.getElementById("cart-total");
+        if (countEl) countEl.textContent = String(cart.length);
+
+        if (cart.length === 0) {
+          itemsEl.innerHTML = "<p>السلة فارغة حالياً.</p>";
+        } else {
+          var html = "";
+          for (var i = 0; i < cart.length; i++) {
+            html += '<div class="cart-item">' +
+              '<span>' + cart[i].name + '</span>' +
+              '<span>' + Number(cart[i].price).toLocaleString() + ' ر.س <button type="button" class="remove-btn" data-idx="' + i + '">حذف</button></span>' +
+              '</div>';
+          }
+          itemsEl.innerHTML = html;
+
+          var delBtns = itemsEl.querySelectorAll(".remove-btn");
+          for (var d = 0; d < delBtns.length; d++) {
+            delBtns[d].addEventListener("click", function () {
+              var idx = parseInt(this.getAttribute("data-idx"), 10);
+              if (!isNaN(idx)) {
+                cart.splice(idx, 1);
+                renderCart();
+              }
+            });
+          }
+        }
+
+        var sum = 0;
+        for (var j = 0; j < cart.length; j++) {
+          sum += Number(cart[j].price) || 0;
+        }
+        if (totalEl) totalEl.textContent = sum.toLocaleString();
+      }
+
+      var addBtns = document.querySelectorAll("#products-grid .add-btn");
+      for (var a = 0; a < addBtns.length; a++) {
+        addBtns[a].addEventListener("click", function () {
+          var name = this.getAttribute("data-name") || "منتج";
+          var price = parseInt(this.getAttribute("data-price") || "0", 10);
+          cart.push({ name: name, price: isNaN(price) ? 0 : price });
+          renderCart();
+        });
+      }
+
+      var openCartBtn = document.getElementById("open-cart-btn");
+      var closeCartBtn = document.getElementById("close-cart-btn");
+      var checkoutBtn = document.getElementById("checkout-btn");
+      var modal = document.getElementById("cart-modal");
+
+      if (openCartBtn) {
+        openCartBtn.addEventListener("click", function () {
+          renderCart();
+          modal.style.display = "flex";
+        });
+      }
+
+      if (closeCartBtn) {
+        closeCartBtn.addEventListener("click", function () {
+          modal.style.display = "none";
+        });
+      }
+
+      if (checkoutBtn) {
+        checkoutBtn.addEventListener("click", function () {
+          if (cart.length === 0) {
+            alert("أضف منتجاً إلى السلة أولاً!");
+            return;
+          }
+          alert("تم تسجيل طلبك التجريبي بنجاح في متجر TVTC!");
+          cart = [];
+          renderCart();
+          modal.style.display = "none";
+        });
+      }
+
+      renderCart();
+    })();
+  </script>
+</body>
+</html>
