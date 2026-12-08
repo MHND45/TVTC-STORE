@@ -148,22 +148,20 @@
 
     .img-wrap {
       width: 100%;
-      height: 195px;
-      background: #ffffff;
+      height: 190px;
+      background: linear-gradient(160deg, #f8fafc 0%, #e2e8f0 100%);
       border-radius: 12px;
       overflow: hidden;
       border: 1px solid #cbd5e1;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 8px;
+      padding: 6px;
     }
 
-    .img-wrap img {
+    .img-wrap svg {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      border-radius: 8px;
     }
 
     .badge-row {
@@ -243,129 +241,3 @@
 
     .modal {
       display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.6);
-      justify-content: center;
-      align-items: center;
-      z-index: 30;
-    }
-
-    .modal-box {
-      background: #f8fafc;
-      color: #1e293b;
-      width: 92%;
-      max-width: 470px;
-      border-radius: 14px;
-      padding: 22px;
-      border: 2px solid #94a3b8;
-    }
-
-    .cart-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 9px 0;
-      border-bottom: 1px solid #cbd5e1;
-      font-size: 13px;
-    }
-
-    .remove-btn {
-      background: #dc2626;
-      color: #fff;
-      border: none;
-      border-radius: 5px;
-      padding: 3px 8px;
-      cursor: pointer;
-      margin-right: 6px;
-    }
-
-    .checkout-btn {
-      width: 100%;
-      background: #1e293b;
-      color: #fff;
-      border: none;
-      padding: 12px;
-      border-radius: 8px;
-      margin-top: 14px;
-      cursor: pointer;
-      font-weight: bold;
-    }
-
-    .close-btn {
-      margin-top: 8px;
-      width: 100%;
-      padding: 9px;
-      background: #cbd5e1;
-      color: #1e293b;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: bold;
-    }
-
-    footer {
-      text-align: center;
-      padding: 22px;
-      background: linear-gradient(90deg, #bcc4d0 0%, #e5e9f0 50%, #b4becb 100%);
-      border-top: 1px solid #9aa5b4;
-      color: #1e293b;
-      font-size: 13px;
-      font-weight: 600;
-    }
-  </style>
-</head>
-<body>
-
-  <header>
-    <div class="logo">
-      <span class="logo-badge">TVTC</span>
-      <span>متجر تقنية الحاسب</span>
-    </div>
-    <button class="cart-btn" onclick="toggleCart()">سلة المشتريات (<span id="cart-count">0</span>)</button>
-  </header>
-
-  <section class="hero">
-    <h1>متجر TVTC لمكونات وملحقات الحاسب</h1>
-    <p>وحدات تخزين M.2 NVMe، شاشات قيمنق، كيبوردات ميكانيكية، وفأرات احترافية بأسعار السوق السعودي</p>
-  </section>
-
-  <div class="controls">
-    <input type="text" id="search-input" class="search-box" placeholder="ابحث عن منتج (مثل: Samsung 990، شاشة، كيبورد، M.2)..." oninput="applyFilters()" />
-    <div class="filters">
-      <button class="filter-btn active" onclick="setCategory('الكل', this)">الكل</button>
-      <button class="filter-btn" onclick="setCategory('ذاكرة M.2', this)">ذاكرة M.2</button>
-      <button class="filter-btn" onclick="setCategory('شاشات قيمنق', this)">شاشات قيمنق</button>
-      <button class="filter-btn" onclick="setCategory('كيبوردات', this)">كيبوردات</button>
-      <button class="filter-btn" onclick="setCategory('فأرات قيمنق', this)">فأرات قيمنق</button>
-      <button class="filter-btn" onclick="setCategory('سماعات ومايكات', this)">سماعات ومايكات</button>
-    </div>
-  </div>
-
-  <div class="grid" id="products-grid"></div>
-
-  <footer>
-    متجر TVTC الإلكتروني — مشروع طلابي لمادة تقنية الحاسب (الأسعار بالريال السعودي وفق متوسط السوق المحلي)
-  </footer>
-
-  <div class="modal" id="cart-modal">
-    <div class="modal-box">
-      <h3>سلة المشتريات — متجر TVTC</h3>
-      <div id="cart-items"></div>
-      <p><strong>الإجمالي: <span id="cart-total">0</span> ريال سعودي</strong></p>
-      <button class="checkout-btn" onclick="fakeCheckout()">إتمام طلب تجريبي</button>
-      <button class="close-btn" onclick="toggleCart()">إغلاق</button>
-    </div>
-  </div>
-
-  <script>
-    function backupPhoto(label) {
-      var clean = encodeURIComponent(label || "TVTC");
-      return "https://dummyimage.com/600x400/e2e8f0/1e293b.png&text=" + clean;
-    }
-
-    var products = [
-      { id: 1, name: "ذاكرة Samsung 9100 PRO M.2 NVMe 1TB", category: "ذاكرة M.2", spec: "PCIe 5.0 | 14,700MB/s", desc: "وحدة تخزين M.2 من الجيل الخامس فائقة السرعة للألعاب الثقيلة والمونتاج الاحترافي.", price: 1160, img: "https://images.unsplash.com/photo-1591488320449-011701bb6704?w=600&q=80", fb: "Samsung+9100+PRO+M.2" },
-      { id: 2, name: "ذاكرة Samsung 990 PRO M.2 NVMe 1TB", category: "ذاكرة M.2", spec: "PCIe 4.0 | 7,450MB/s", desc: "ذاكرة M.2 NVMe PCIe 4.0 عالية الاعتمادية لتشغيل الألعاب وبرامج التصميم بسرعة فائقة.", price: 1144, img: "https://images.unsplash.com/photo-1562976540-1502c2145186?w=600&q=80", fb: "Samsung+990+PRO+M.2" },
-      { id: 3, name: "ذاكرة Kingston NV3 M.2 NVMe 1TB", category: "ذاكرة M.2", spec: "PCIe 4.0 | 6,000MB/s", desc: "خيار عملي واقتصادي لتحديث أجهزة الحاسب المكتبية واللابتوب بسعة 1 تيرابايت.", price: 749, img: "https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=600&q=80", fb: "Kingston+NV3+1TB" },
-      { id: 4, name: "ذاكرة Kingston NV3 M.2 NVMe 2TB", category: "ذاكرة M.2", spec: "PCIe 4.0 | 2TB", desc: "سعة 2 تيرابايت واسعة لتخزين مكتبات الألعاب الضخ
