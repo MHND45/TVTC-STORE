@@ -149,19 +149,19 @@
     .img-wrap {
       width: 100%;
       height: 185px;
-      background: #ffffff;
+      background: #f8fafc;
       border-radius: 10px;
       overflow: hidden;
       border: 1px solid #d5dce6;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 10px;
+      padding: 8px;
     }
 
     .img-wrap img {
-      max-width: 100%;
-      max-height: 100%;
+      width: 100%;
+      height: 100%;
       object-fit: contain;
     }
 
@@ -358,7 +358,183 @@
   </div>
 
   <script>
-    const IMG_M2_SAMSUNG = "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Samsung_980_PRO_PCIe_4.0_NVMe_M.2_SSD_1TB.jpg/640px-Samsung_980_PRO_PCIe_4.0_NVMe_M.2_SSD_1TB.jpg";
-    const IMG_M2_NVME = "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Kingston_NV1_500GB_M.2_2280_NVMe_SSD.jpg/640px-Kingston_NV1_500GB_M.2_2280_NVMe_SSD.jpg";
-    const IMG_M2_CRUCIAL = "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Crucial_P2_500GB_M.2_2280_NVMe_SSD.jpg/640px-Crucial_P2_500GB_M.2_2280_NVMe_SSD.jpg";
-    const IMG_MONITOR = "
+    function makeProductImage(category, title, subtitle) {
+      var inner = "";
+      if (category === "ذاكرة M.2") {
+        inner = '<rect x="65" y="108" width="370" height="84" rx="8" fill="#1e293b" stroke="#64748b" stroke-width="4"/>' +
+                '<rect x="42" y="124" width="23" height="52" rx="3" fill="#eab308"/>' +
+                '<rect x="95" y="124" width="68" height="52" rx="4" fill="#334155" stroke="#94a3b8" stroke-width="2"/>' +
+                '<rect x="178" y="124" width="68" height="52" rx="4" fill="#334155" stroke="#94a3b8" stroke-width="2"/>' +
+                '<rect x="262" y="124" width="150" height="52" rx="4" fill="#0f172a" stroke="#94a3b8" stroke-width="2"/>' +
+                '<text x="337" y="155" fill="#f8fafc" font-size="14" font-weight="bold" text-anchor="middle">' + title + '</text>';
+      } else if (category === "شاشات قيمنق") {
+        inner = '<rect x="90" y="38" width="320" height="172" rx="10" fill="#0f172a" stroke="#475569" stroke-width="7"/>' +
+                '<rect x="102" y="50" width="296" height="148" fill="#1e293b"/>' +
+                '<rect x="232" y="210" width="36" height="34" fill="#64748b"/>' +
+                '<polygon points="170,256 330,256 308,244 192,244" fill="#334155"/>' +
+                '<text x="250" y="128" fill="#f8fafc" font-size="16" font-weight="bold" text-anchor="middle">' + title + '</text>';
+      } else if (category === "كيبوردات") {
+        inner = '<rect x="55" y="92" width="390" height="122" rx="12" fill="#1e293b" stroke="#64748b" stroke-width="5"/>' +
+                '<rect x="75" y="110" width="350" height="22" rx="4" fill="#475569"/>' +
+                '<rect x="75" y="140" width="350" height="22" rx="4" fill="#475569"/>' +
+                '<rect x="135" y="170" width="230" height="22" rx="4" fill="#64748b"/>' +
+                '<text x="250" y="72" fill="#1e293b" font-size="16" font-weight="bold" text-anchor="middle">' + title + '</text>';
+      } else if (category === "فأرات قيمنق") {
+        inner = '<rect x="195" y="45" width="110" height="200" rx="55" fill="#1e293b" stroke="#64748b" stroke-width="5"/>' +
+                '<line x1="250" y1="45" x2="250" y2="120" stroke="#94a3b8" stroke-width="3"/>' +
+                '<rect x="242" y="72" width="16" height="32" rx="8" fill="#cbd5e1"/>' +
+                '<text x="250" y="272" fill="#1e293b" font-size="15" font-weight="bold" text-anchor="middle">' + title + '</text>';
+      } else {
+        inner = '<circle cx="250" cy="142" r="72" fill="none" stroke="#1e293b" stroke-width="13"/>' +
+                '<rect x="156" y="128" width="32" height="72" rx="12" fill="#334155"/>' +
+                '<rect x="312" y="128" width="32" height="72" rx="12" fill="#334155"/>' +
+                '<text x="250" y="266" fill="#1e293b" font-size="15" font-weight="bold" text-anchor="middle">' + title + '</text>';
+      }
+
+      var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="500" height="300" viewBox="0 0 500 300">' +
+                '<rect width="500" height="300" fill="#f1f5f9"/>' +
+                inner +
+                '<text x="250" y="292" fill="#475569" font-size="12" font-weight="bold" text-anchor="middle">' + subtitle + '</text>' +
+                '</svg>';
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    var products = [
+      { id: 1, name: "ذاكرة Samsung 9100 PRO M.2 NVMe 1TB", category: "ذاكرة M.2", spec: "PCIe 5.0 | 14,700MB/s", desc: "وحدة تخزين M.2 من الجيل الخامس فائقة السرعة للألعاب الثقيلة والمونتاج الاحترافي.", price: 1160, img: makeProductImage("ذاكرة M.2", "Samsung 9100 PRO", "M.2 2280 PCIe 5.0 NVMe SSD") },
+      { id: 2, name: "ذاكرة Samsung 990 PRO M.2 NVMe 1TB", category: "ذاكرة M.2", spec: "PCIe 4.0 | 7,450MB/s", desc: "ذاكرة M.2 NVMe PCIe 4.0 عالية الاعتمادية لتشغيل الألعاب وبرامج التصميم بسرعة فائقة.", price: 620, img: makeProductImage("ذاكرة M.2", "Samsung 990 PRO", "M.2 2280 PCIe 4.0 NVMe SSD") },
+      { id: 3, name: "ذاكرة Kingston NV3 M.2 NVMe 1TB", category: "ذاكرة M.2", spec: "PCIe 4.0 | 6,000MB/s", desc: "خيار عملي واقتصادي لتحديث أجهزة الحاسب المكتبية واللابتوب بسعة 1 تيرابايت.", price: 345, img: makeProductImage("ذاكرة M.2", "Kingston NV3 1TB", "M.2 2280 NVMe SSD") },
+      { id: 4, name: "ذاكرة Kingston NV3 M.2 NVMe 2TB", category: "ذاكرة M.2", spec: "PCIe 4.0 | 2TB", desc: "سعة 2 تيرابايت واسعة لتخزين مكتبات الألعاب الضخمة والملفات عالية الدقة.", price: 680, img: makeProductImage("ذاكرة M.2", "Kingston NV3 2TB", "M.2 2280 NVMe SSD") },
+      { id: 5, name: "ذاكرة Crucial P3 Plus M.2 NVMe 500GB", category: "ذاكرة M.2", spec: "PCIe 4.0 | 500GB", desc: "مناسبة لتثبيت نظام التشغيل والبرامج الأساسية بسرعة إقلاع عالية.", price: 215, img: makeProductImage("ذاكرة M.2", "Crucial P3 Plus", "M.2 2280 NVMe SSD") },
+      { id: 6, name: "شاشة ASUS ROG Strix XG27ACS مقاس 27 بوصة", category: "شاشات قيمنق", spec: "2K QHD | 180Hz | 1ms", desc: "لوحة Fast IPS بدقة 2560x1440 مع دعم G-SYNC وFreeSync ومنفذ USB-C.", price: 1399, img: makeProductImage("شاشات قيمنق", "ASUS ROG XG27ACS", "27 Inch QHD 180Hz Gaming Monitor") },
+      { id: 7, name: "شاشة Samsung Odyssey G6 مقاس 27 بوصة", category: "شاشات قيمنق", spec: "2K QHD | 320Hz", desc: "معدل تحديث فائق السرعة للألعاب التنافسية مع دعم HDR وتباين ألوان غني.", price: 1199, img: makeProductImage("شاشات قيمنق", "Samsung Odyssey G6", "27 Inch QHD 320Hz Gaming Monitor") },
+      { id: 8, name: "شاشة LG UltraGear 27GS60QC مقاس 27 بوصة", category: "شاشات قيمنق", spec: "180Hz | 1ms GtG", desc: "شاشة ألعاب سلسة بزمن استجابة 1 مللي ثانية وموازن اللون الأسود لكشف التفاصيل.", price: 799, img: makeProductImage("شاشات قيمنق", "LG UltraGear", "27 Inch 180Hz Gaming Monitor") },
+      { id: 9, name: "كيبورد Razer BlackWidow V4 ميكانيكي", category: "كيبوردات", spec: "Mechanical | Chroma RGB", desc: "مفاتيح ميكانيكية سريعة مع 6 أزرار ماكرو ومسند معصم مريح للألعاب الطويلة.", price: 599, img: makeProductImage("كيبوردات", "Razer BlackWidow V4", "Mechanical Gaming Keyboard") },
+      { id: 10, name: "كيبورد Glorious GMMK 3 مدمج 65%", category: "كيبوردات", spec: "Hot-Swappable | 65%", desc: "كيبورد ميكانيكي مدمج قابل للتخصيص وتبديل السويتشات مع مقبض تحكم بالصوت.", price: 479, img: makeProductImage("كيبوردات", "Glorious GMMK 3", "65% Hot-Swappable Mechanical Keyboard") },
+      { id: 11, name: "كيبورد Razer Ornata V3 X للألعاب", category: "كيبوردات", spec: "Low-Profile | RGB", desc: "مفاتيح منخفضة الارتفاع وهادئة مع مقاومة للسوائل وتصميم مريح للكتابة واللعب.", price: 199, img: makeProductImage("كيبوردات", "Razer Ornata V3 X", "Low-Profile Gaming Keyboard") },
+      { id: 12, name: "فأرة Logitech G PRO X Superlight لاسلكية", category: "فأرات قيمنق", spec: "63g | HERO 25K DPI", desc: "فأرة احترافية فائقة الخفة بأقل من 63 جرام ومستشعر عالي الدقة للرياضات الإلكترونية.", price: 499, img: makeProductImage("فأرات قيمنق", "G PRO X Superlight", "Wireless Gaming Mouse") },
+      { id: 13, name: "فأرة Logitech G PRO 2 Lightspeed فضية", category: "فأرات قيمنق", spec: "44K DPI | USB-C", desc: "مستشعر HERO 2 بدقة 44 ألف نقطة مع 8 أزرار قابلة للبرمجة وشحن سريع.", price: 454, img: makeProductImage("فأرات قيمنق", "G PRO 2 Lightspeed", "Wireless Gaming Mouse") },
+      { id: 14, name: "سماعة HyperX Cloud III قيمنق محيطية", category: "سماعات ومايكات", spec: "DTS Spatial Audio", desc: "وسائد ميموري فوم فائقة الراحة مع مايك عازل للضوضاء وصوت نقي للألعاب.", price: 369, img: makeProductImage("سماعات ومايكات", "HyperX Cloud III", "DTS Gaming Headset") },
+      { id: 15, name: "مايكروفون HyperX SoloCast USB", category: "سماعات ومايكات", spec: "Plug & Play | Tap-to-Mute", desc: "مايكروفون مكتبي بصوت واضح للبث والألعاب والدراسة عن بعد مع زر كتم باللمس.", price: 229, img: makeProductImage("سماعات ومايكات", "HyperX SoloCast", "USB Condenser Microphone") }
+    ];
+
+    var currentCategory = "الكل";
+    var cart = [];
+
+    function renderProducts(list) {
+      var grid = document.getElementById("products-grid");
+      if (!grid) return;
+      if (list.length === 0) {
+        grid.innerHTML = "<p style='grid-column: 1/-1; text-align:center; color:#475569;'>لا توجد منتجات مطابقة لبحثك.</p>";
+        return;
+      }
+      var html = "";
+      for (var i = 0; i < list.length; i++) {
+        var p = list[i];
+        html += '<div class="card">' +
+          '<div>' +
+            '<div class="img-wrap"><img src="' + p.img + '" alt="' + p.name + '" /></div>' +
+            '<div class="badge-row">' +
+              '<span class="category">' + p.category + '</span>' +
+              '<span class="spec-tag">' + p.spec + '</span>' +
+            '</div>' +
+            '<h3 class="title">' + p.name + '</h3>' +
+            '<p class="desc">' + p.desc + '</p>' +
+          '</div>' +
+          '<div>' +
+            '<div class="price-box">' +
+              '<span class="price">' + p.price.toLocaleString() + '</span>' +
+              '<span class="currency">ريال سعودي</span>' +
+            '</div>' +
+            '<button class="add-btn" onclick="addToCart(' + p.id + ')">أضف إلى السلة</button>' +
+          '</div>' +
+        '</div>';
+      }
+      grid.innerHTML = html;
+    }
+
+    function setCategory(cat, btn) {
+      currentCategory = cat;
+      var btns = document.querySelectorAll(".filter-btn");
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].classList.remove("active");
+      }
+      if (btn) btn.classList.add("active");
+      applyFilters();
+    }
+
+    function applyFilters() {
+      var inputEl = document.getElementById("search-input");
+      var query = inputEl ? inputEl.value.trim().toLowerCase() : "";
+      var filtered = [];
+      for (var i = 0; i < products.length; i++) {
+        var p = products[i];
+        var matchCat = (currentCategory === "الكل") || (p.category === currentCategory);
+        var matchSearch =
+          p.name.toLowerCase().indexOf(query) !== -1 ||
+          p.desc.toLowerCase().indexOf(query) !== -1 ||
+          p.spec.toLowerCase().indexOf(query) !== -1;
+        if (matchCat && matchSearch) {
+          filtered.push(p);
+        }
+      }
+      renderProducts(filtered);
+    }
+
+    function addToCart(id) {
+      for (var i = 0; i < products.length; i++) {
+        if (products[i].id === id) {
+          cart.push(products[i]);
+          break;
+        }
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      document.getElementById("cart-count").innerText = cart.length;
+      var itemsDiv = document.getElementById("cart-items");
+      if (cart.length === 0) {
+        itemsDiv.innerHTML = "<p>السلة فارغة حالياً.</p>";
+      } else {
+        var html = "";
+        for (var i = 0; i < cart.length; i++) {
+          html += '<div class="cart-item">' +
+            '<span>' + cart[i].name + '</span>' +
+            '<span>' + cart[i].price.toLocaleString() + ' ر.س <button class="remove-btn" onclick="removeItem(' + i + ')">حذف</button></span>' +
+          '</div>';
+        }
+        itemsDiv.innerHTML = html;
+      }
+      var total = 0;
+      for (var j = 0; j < cart.length; j++) {
+        total += cart[j].price;
+      }
+      document.getElementById("cart-total").innerText = total.toLocaleString();
+    }
+
+    function removeItem(idx) {
+      cart.splice(idx, 1);
+      updateCartUI();
+    }
+
+    function toggleCart() {
+      var modal = document.getElementById("cart-modal");
+      modal.style.display = (modal.style.display === "flex") ? "none" : "flex";
+      updateCartUI();
+    }
+
+    function fakeCheckout() {
+      if (cart.length === 0) {
+        alert("أضف منتجاً إلى السلة أولاً!");
+        return;
+      }
+      alert("تم تسجيل طلبك التجريبي بنجاح في متجر TVTC!");
+      cart = [];
+      updateCartUI();
+      toggleCart();
+    }
+
+    renderProducts(products);
+  </script>
+</body>
+</html>
